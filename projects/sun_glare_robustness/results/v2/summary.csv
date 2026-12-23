@@ -1,0 +1,7 @@
+variant,model,corruption,clean_mIoU,mean_mIoU,retention_pct,CD_pct,rCD_pct
+full,baseline,glare,0.3471,0.0907,26.1359,100.0000,100.0000
+full,augmented,glare,0.3797,0.2369,62.3910,83.9233,55.7023
+full,baseline,brightness,0.3471,0.2053,59.1583,100.0000,100.0000
+full,augmented,brightness,0.3797,0.3062,80.6509,87.3024,51.8288
+full,baseline,contrast,0.3471,0.0510,14.6832,100.0000,100.0000
+full,augmented,contrast,0.3797,0.2625,69.1228,77.7150,39.5930
