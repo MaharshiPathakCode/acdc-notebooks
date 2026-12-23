@@ -3,6 +3,11 @@
 [![Build Main](https://github.com/ika-rwth-aachen/acdc-notebooks/actions/workflows/build.yml/badge.svg)](https://github.com/ika-rwth-aachen/acdc-notebooks/actions/workflows/build.yml)
 
 
+> **About this fork.** On top of the course notebooks, this fork adds my own project:
+> [Sun glare and camera segmentation](projects/sun_glare_robustness/). It tests the
+> section 2 segmentation networks under simulated low-sun glare on KITTI.
+> Everything below this note is the original course README by ika, RWTH Aachen.
+
 # Automated and Connected Driving Challenges (ACDC)
 
 This repository belongs to the **Automated and Connected Driving Challenges (ACDC)**, a Massive Open Online Course (MOOC) on [edX.org](https://www.edx.org/course/automated-and-connected-driving-challenges), teaching how to solve current challenges in the field of automated and connected mobility. This repository contains Jupyter Notebook programming tasks.

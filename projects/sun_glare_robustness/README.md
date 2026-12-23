@@ -46,6 +46,37 @@ tests/         unit tests for the glare model and the metrics
 The sun position comes from the KITTI camera calibration: a sun at elevation 2 to 14° and
 azimuth ±35° is projected through the pinhole model, so it always lands above the horizon.
 
+## Parameters
+
+All of them live in [config.py](config.py). The table says which ones come from data and
+which ones were set by eye.
+
+| Parameter | Value | Where it comes from |
+|---|---|---|
+| Focal length, principal point | f = 714 px, cx = 605, cy = 179 | Mean of 100 KITTI calibration files (f 707 to 722) |
+| Sun elevation / azimuth | 2 to 14° / ±35° | Low-sun case inside the KITTI field of view (about 82° wide) |
+| Severity levels | 0.2, 0.4, 0.6, 0.8, 1.0 | Five levels, as in ImageNet-C and Kamann & Rother |
+| Sun positions per image | 5 | Chosen; the ablation shows 1 vs 5 changes the result by 1.9 points |
+| Veil core, halo, streaks, global veil | see config.py | Hand-set; shapes follow a glare spread function, weights do not |
+| Sun-to-scene ratio (starburst) | 2000 | Hand-tuned inside the 1e3 to 1e4 range; 40 was invisible |
+| Starburst wavelengths | 620 / 540 / 460 nm | R, G, B; pattern from the lens aperture (Wu et al. 2021) |
+| Sensor noise | sigma = 0.01 x sqrt(chi2(1)) per image | Follows Wu et al. 2021 |
+| Brightness / contrast references | ImageNet-C constants | Hendrycks & Dietterich 2019 |
+| Car found | at least 50 % of its pixels labelled "car" | Pixel stand-in for the box test of Chen et al. 2021 |
+| Bootstrap | 1000 resamples over images | Standard 95 % percentile interval |
+
+## Output files
+
+| File | Content |
+|---|---|
+| `results/v1/metrics.csv` | v1: mIoU, safety mIoU and per-class IoU for each model and severity |
+| `results/v2/metrics.csv` | v2: the same plus 95 % interval, for glare, brightness and contrast |
+| `results/v2/summary.csv` | mIoU kept, CD and rCD per model and corruption |
+| `results/v2/overlap.csv` | cars found per glare distance, with Wilson interval |
+| `results/ablation/<variant>/` | `metrics.csv` and `summary.csv` for each ablation variant |
+| `results/comparison.csv` | v1, v2 and published numbers side by side |
+| `results/figures/` | Fig. 1 to 8, PDF and PNG |
+
 ## Running it
 
 Needs the course repository around it (the models and the KITTI images live in
