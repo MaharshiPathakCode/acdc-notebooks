@@ -3,6 +3,7 @@
     python benchmark.py v1            # first study: 6 levels, 1 sun position per image
     python benchmark.py v2            # 5 levels, 5 calibrated sun positions, CIs, CD/rCD,
                                       # plus ImageNet-C brightness and contrast as references
+    python benchmark.py v2 --ablation # glare with one part switched off at a time
 """
 
 import argparse
@@ -65,8 +66,12 @@ def run_v1(samples, models, quick=False):
 
 # ---- v2 ------------------------------------------------------------------------------------
 
-VARIANTS = {  # which glare parts are switched on
+VARIANTS = {  # which glare parts are switched on; all but "full" are ablations
     "full": dict(starburst=True, noise=True, positions=C.SUN_POSITIONS, placement="angles"),
+    "no_starburst": dict(starburst=False, noise=True, positions=C.SUN_POSITIONS, placement="angles"),
+    "no_noise": dict(starburst=True, noise=False, positions=C.SUN_POSITIONS, placement="angles"),
+    "one_position": dict(starburst=True, noise=True, positions=1, placement="angles"),
+    "screen_placement": dict(starburst=True, noise=True, positions=C.SUN_POSITIONS, placement="screen"),
 }
 
 
@@ -172,6 +177,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("protocol", choices=["v1", "v2"])
     ap.add_argument("--quick", action="store_true", help="8 images, for a smoke test")
+    ap.add_argument("--ablation", action="store_true",
+                    help="v2 only: run every variant except 'full', glare only, into results/ablation/")
     a = ap.parse_args()
     pairs = data.kitti_val_split()
     if a.quick:
@@ -181,6 +188,10 @@ def main():
     t0 = time.time()
     if a.protocol == "v1":
         run_v1(samples, models, a.quick)
+    elif a.ablation:
+        for name in VARIANTS:
+            if name != "full":
+                run_v2(samples, models, name, refs=False, quick=a.quick)
     else:
         run_v2(samples, models, "full", refs=True, quick=a.quick)
     print(f"done ({len(samples)} images, {time.time() - t0:.0f} s)")

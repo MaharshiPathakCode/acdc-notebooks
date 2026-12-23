@@ -1,0 +1,3 @@
+variant,model,corruption,clean_mIoU,mean_mIoU,retention_pct,CD_pct,rCD_pct
+one_position,baseline,glare,0.3471,0.0910,26.2173,100.0000,100.0000
+one_position,augmented,glare,0.3797,0.2441,64.2972,83.1532,52.9375
