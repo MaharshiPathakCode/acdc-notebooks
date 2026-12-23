@@ -1,0 +1,19 @@
+# Windows, native GPU: TensorFlow 2.10 is the last release with native Windows GPU support.
+# On Linux or in the ACDC Docker image, the course environment works as well.
+name: acdc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - cudatoolkit=11.2
+  - cudnn=8.1.0
+  - pip
+  - pip:
+      - tensorflow==2.10.1
+      - numpy<1.24
+      - opencv-python<4.9
+      - matplotlib
+      - SciencePlots
+      - scipy
+      - pandas
+      - pytest

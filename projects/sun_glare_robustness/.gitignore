@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+*.npz
+results/**/run_log.txt
