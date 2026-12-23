@@ -1,0 +1,7 @@
+quantity,source,published,v1,v2,note
+"clean mIoU, baseline",RWTH ika notebook,0.3437,0.3471,0.3471,"same model and split, should match"
+"clean mIoU, augmented",RWTH ika notebook,0.3771,0.3797,0.3797,"same model and split, should match"
+"brightness retention %, augmented",Kamann & Rother 2020,86.5140,,80.6509,different model (Xception-71) and data (Cityscapes)
+"contrast retention %, augmented",Kamann & Rother 2020,74.6819,,69.1228,different model (Xception-71) and data (Cityscapes)
+"glare retention %, augmented","none (nearest: fog, spatter)",,70.7980,62.3910,"fog 81.6 %, spatter 64.1 %"
+gain from glare-aware training (x),"GLARE, IEEE T-ITS 2023",2.0412,2.9112,2.6119,detection mAP on real glare vs segmentation mIoU on synthetic glare
