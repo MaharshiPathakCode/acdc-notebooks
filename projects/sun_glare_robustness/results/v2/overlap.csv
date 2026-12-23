@@ -1,0 +1,11 @@
+model,placement,found,n_cars,rate,ci_low,ci_high
+baseline,no glare,59,60,0.9833,0.9114,0.9971
+baseline,far (3R),0,60,0.0000,0.0000,0.0602
+baseline,border (1R),0,60,0.0000,0.0000,0.0602
+baseline,edge (0.5R),0,60,0.0000,0.0000,0.0602
+baseline,centre,0,60,0.0000,0.0000,0.0602
+augmented,no glare,58,60,0.9667,0.8864,0.9908
+augmented,far (3R),40,60,0.6667,0.5406,0.7727
+augmented,border (1R),6,60,0.1000,0.0466,0.2015
+augmented,edge (0.5R),2,60,0.0333,0.0092,0.1136
+augmented,centre,0,60,0.0000,0.0000,0.0602
